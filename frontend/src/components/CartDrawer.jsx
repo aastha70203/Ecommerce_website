@@ -1,8 +1,11 @@
 import { X, Minus, Plus } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useNavigate } from "react-router-dom";
 
 export default function CartDrawer() {
   const { cartOpen, closeCart, cartItems, updateQty } = useCart();
+  const navigate = useNavigate();
+
   if (!cartOpen) return null;
 
   const imageBasePath = "/src/assets/products/";
@@ -27,7 +30,7 @@ export default function CartDrawer() {
               />
               <div className="flex-1">
                 <p className="text-sm font-medium">{item.name}</p>
-                <p className="text-sm text-gray-500">₹{item.price}</p>
+                <p className="text-sm text-stone-500">₹{item.price}</p>
                 <div className="flex gap-2 mt-2">
                   <button onClick={() => updateQty(item.id, item.qty - 1)}><Minus size={14} /></button>
                   <span>{item.qty}</span>
@@ -45,8 +48,11 @@ export default function CartDrawer() {
             <span>₹{subtotal}</span>
           </div>
           <button
-            onClick={() => (window.location.href = "/checkout")}
-            className="w-full bg-pink-300 py-3 rounded-lg hover:bg-emerald-200"
+            onClick={() => {
+              closeCart();
+              navigate("/checkout");
+            }}
+            className="w-full bg-rose-300 py-3 rounded-lg hover:bg-rose-400"
           >
             Checkout
           </button>

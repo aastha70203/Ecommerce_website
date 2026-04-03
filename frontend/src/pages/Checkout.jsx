@@ -1,13 +1,19 @@
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 export default function Checkout() {
-  const { cartItems, updateQuantity, clearCart } = useCart();
+  const { cartItems, updateQty, clearCart } = useCart();
   const navigate = useNavigate();
+
+  const [name, setName] = useState("");
+  const [address, setAddress] = useState("");
+  const [city, setCity] = useState("");
+  const [pincode, setPincode] = useState("");
 
   // Totals
   const subtotal = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) => sum + item.price * item.qty,
     0
   );
 
@@ -17,12 +23,12 @@ export default function Checkout() {
   // Empty cart guard
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 p-6">
+      <div className="min-h-screen flex items-center justify-center bg-stone-50 p-6">
         <div className="bg-white p-8 rounded-xl shadow text-center">
           <h2 className="text-xl font-semibold mb-2">
             Your cart is empty
           </h2>
-          <p className="text-gray-500">
+          <p className="text-stone-500">
             Add items before proceeding to checkout.
           </p>
         </div>
@@ -31,7 +37,7 @@ export default function Checkout() {
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen p-4 md:p-8">
+    <div className="bg-stone-50 min-h-screen p-4 md:p-8">
       <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
         {/* ORDER SUMMARY */}
         <div className="bg-white rounded-xl p-6 shadow-sm">
@@ -48,7 +54,7 @@ export default function Checkout() {
                 <h3 className="font-medium text-sm md:text-base">
                   {item.name}
                 </h3>
-                <p className="text-gray-500 text-sm">
+                <p className="text-stone-500 text-sm">
                   ₹{item.price}
                 </p>
               </div>
@@ -56,9 +62,9 @@ export default function Checkout() {
               <input
                 type="number"
                 min="1"
-                value={item.quantity}
+                value={item.qty}
                 onChange={e =>
-                  updateQuantity(item.id, Number(e.target.value))
+                  updateQty(item.id, Number(e.target.value))
                 }
                 className="w-16 border rounded px-2 py-1 text-sm"
               />
@@ -94,13 +100,18 @@ export default function Checkout() {
             onSubmit={e => {
               e.preventDefault();
               clearCart();
-              navigate("/success");
+              navigate("/success", {
+                replace: true,
+                state: { name, address, city, pincode }
+              });
             }}
           >
             <input
               type="text"
               placeholder="Full Name"
               required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               className="w-full border rounded-lg p-3 text-sm"
             />
 
@@ -108,6 +119,8 @@ export default function Checkout() {
               type="text"
               placeholder="Address"
               required
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
               className="w-full border rounded-lg p-3 text-sm"
             />
 
@@ -115,6 +128,8 @@ export default function Checkout() {
               type="text"
               placeholder="City"
               required
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
               className="w-full border rounded-lg p-3 text-sm"
             />
 
@@ -122,12 +137,14 @@ export default function Checkout() {
               type="text"
               placeholder="Pincode"
               required
+              value={pincode}
+              onChange={(e) => setPincode(e.target.value)}
               className="w-full border rounded-lg p-3 text-sm"
             />
 
             <button
               type="submit"
-              className="w-full bg-black text-white py-3 rounded-lg text-sm hover:bg-gray-800 transition"
+              className="w-full bg-black text-white py-3 rounded-lg text-sm hover:bg-stone-800 transition"
             >
               Place Order
             </button>

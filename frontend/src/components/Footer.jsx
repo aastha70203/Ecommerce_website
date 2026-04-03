@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="bg-pink-200 mt-20">
-      <div className="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-gray-800">
+    <footer className="bg-rose-200">
+      <div className="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-stone-800">
         
         {/* COMPANY */}
         <div>
@@ -70,7 +70,7 @@ export default function Footer() {
       </div>
 
       {/* COPYRIGHT */}
-      <div className="border-t border-pink-300 py-4 text-center text-sm text-gray-700">
+      <div className="border-t border-rose-300 py-4 text-center text-sm text-gray-700">
         © 2026 Yarnify. All rights reserved.
       </div>
     </footer>

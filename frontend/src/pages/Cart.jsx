@@ -2,7 +2,7 @@ import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 
 export default function Cart() {
-  const { cartItems, removeFromCart, updateQuantity } = useCart();
+  const { cartItems, removeFromCart, updateQty } = useCart();
 
   if (cartItems.length === 0) {
     return (
@@ -32,9 +32,9 @@ export default function Cart() {
           <input
             type="number"
             min="1"
-            value={item.quantity}
+            value={item.qty}
             onChange={e =>
-              updateQuantity(item.id, Number(e.target.value))
+              updateQty(item.id, Number(e.target.value))
             }
             className="w-16 border px-2"
           />

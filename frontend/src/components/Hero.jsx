@@ -31,7 +31,7 @@ export default function Hero() {
 
           <Link
             to="/shop"
-            className="inline-block bg-pink-200 text-gray-800 px-8 py-4 rounded-lg font-medium transition hover:bg-emerald-200"
+            className="inline-block bg-rose-200 text-stone-800 px-8 py-4 rounded-lg font-medium transition hover:bg-rose-400"
           >
             Shop Now
           </Link>

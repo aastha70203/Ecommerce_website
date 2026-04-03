@@ -5,7 +5,7 @@ import { useCart } from "../context/CartContext";
 
 const categories = ["Accessories", "Toys", "Home Decor", "Wearables", "Gifts"];
 
-export default function Navbar() {
+export default function Navbar({ loading }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { cartItems, setCartOpen } = useCart();
@@ -33,7 +33,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-40 bg-amber-50 border-b border-pink-100">
+    <nav className="sticky top-0 z-40 bg-amber-50 border-b border-rose-100">
       <div className="max-w-7xl mx-auto px-4 py-3 grid grid-cols-3 items-center">
         
         <div className="hidden md:flex gap-6 text-sm font-medium">
@@ -47,7 +47,7 @@ export default function Navbar() {
                   <button
                     key={cat}
                     onClick={() => navigate(`/shop?category=${cat}`)}
-                    className="block w-full px-5 py-3 hover:bg-pink-50 text-left"
+                    className="block w-full px-5 py-3 hover:bg-rose-50 text-left"
                   >
                     {cat}
                   </button>
@@ -60,7 +60,7 @@ export default function Navbar() {
         </div>
 
         <div
-          className="text-center font-bold text-xl cursor-pointer"
+          className={`text-center font-bold text-xl cursor-pointer ${loading ? 'opacity-0' : 'opacity-100'}`}
           onClick={() => scrollTo("hero")}
         >
           Yarnify
@@ -78,7 +78,7 @@ export default function Navbar() {
               }}
             />
             {cartItems.length > 0 && (
-              <span className="absolute -top-2 -right-2 bg-pink-400 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="absolute -top-2 -right-2 bg-rose-400 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
                 {cartItems.length}
               </span>
             )}

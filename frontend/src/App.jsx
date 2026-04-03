@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 /* Layout */
 import Navbar from "./components/Navbar";
@@ -9,6 +10,7 @@ import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import ProductDetail from "./pages/ProductDetail";
 import Checkout from "./pages/Checkout";
+import Success from "./pages/Success";
 import Search from "./pages/Search";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -27,11 +29,52 @@ import { useCart } from "./context/CartContext";
 
 export default function App() {
   const { cartOpen, closeCart } = useCart();
+  const [loading, setLoading] = useState(true);
+  const [closing, setClosing] = useState(false);
+
+  useEffect(() => {
+    // Lock scroll while loading to prevent scrolling in background
+    document.body.style.overflow = 'hidden';
+    
+    // Hold the splash screen for 400ms, then trigger slide up
+    const timer = setTimeout(() => {
+      setClosing(true);
+      
+      // Wait for the animation duration (1500ms) before completely unmounting
+      setTimeout(() => {
+        setLoading(false);
+        document.body.style.overflow = 'unset';
+      }, 1500); 
+    }, 400); 
+    
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = 'unset';
+    };
+  }, []);
 
   return (
     <>
+      {/* PREMIUM SPLASH SCREEN */}
+      {loading && (
+        <div 
+          className={`fixed inset-0 z-[100] flex items-center justify-center transition-colors duration-[1500ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+            closing ? "bg-amber-50/0 pointer-events-none" : "bg-amber-50"
+          }`}
+        >
+          <h1 
+            className={`font-bold transform transition-all duration-[1500ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+              closing 
+                ? "text-xl text-stone-800 -translate-y-[calc(50vh-28px)]" 
+                : "text-4xl md:text-5xl text-gray-900 translate-y-0"
+            }`}
+          >
+            Yarnify
+          </h1>
+        </div>
+      )}
       {/* NAVBAR */}
-      <Navbar />
+      <Navbar loading={loading} />
 
       {/* CART DRAWER */}
       <CartDrawer open={cartOpen} close={closeCart} />
@@ -43,6 +86,7 @@ export default function App() {
         <Route path="/shop" element={<Shop />} />
         <Route path="/product/:id" element={<ProductDetail />} />
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/success" element={<Success />} />
         <Route path="/search" element={<Search />} />
 
         {/* Auth */}

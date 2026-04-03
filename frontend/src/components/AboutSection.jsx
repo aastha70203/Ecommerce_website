@@ -1,8 +1,8 @@
 export default function AboutSection() {
   return (
-    <section id="about" className="bg-pink-50 py-24">
+    <section id="about" className="bg-rose-50 py-24">
       <div className="max-w-5xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-gray-800 mb-10 text-center">
+        <h2 className="text-3xl font-bold text-stone-800 mb-10 text-center">
           About Yarnify
         </h2>
 

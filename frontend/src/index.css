@@ -1,4 +1,13 @@
 @import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300..800&family=Outfit:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Nunito", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-quicksand: "Quicksand", sans-serif;
+}
+
 :root {
   --pastel-pink: #f6c1cc;
   --pastel-mint: #c7ede6;

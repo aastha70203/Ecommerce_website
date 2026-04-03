@@ -33,11 +33,11 @@ export default function Search() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search for products, gifts, occasions..."
-        className="w-full border border-pink-200 rounded-lg px-4 py-3 mb-8 focus:outline-none focus:ring-2 focus:ring-pink-300"
+        className="w-full border border-rose-200 rounded-lg px-4 py-3 mb-8 focus:outline-none focus:ring-2 focus:ring-rose-300"
       />
 
       {q && filteredProducts.length === 0 && (
-        <p className="text-gray-500">
+        <p className="text-stone-500">
           No products found.
         </p>
       )}

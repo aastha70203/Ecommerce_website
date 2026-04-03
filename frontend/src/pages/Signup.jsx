@@ -12,7 +12,7 @@ export default function Signup() {
         <h1 className="text-2xl font-bold text-center mb-1">
           Create an Account 🌸
         </h1>
-        <p className="text-center text-gray-500 mb-8">
+        <p className="text-center text-stone-500 mb-8">
           Join Yarnify and shop handmade love
         </p>
 
@@ -24,7 +24,7 @@ export default function Signup() {
             <input
               type="text"
               placeholder="Your name"
-              className="w-full px-4 py-3 rounded-lg border border-pink-200 bg-pink-50/40 focus:outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-full px-4 py-3 rounded-lg border border-rose-200 bg-rose-50/40 focus:outline-none focus:ring-2 focus:ring-rose-300"
             />
           </div>
 
@@ -35,7 +35,7 @@ export default function Signup() {
             <input
               type="email"
               placeholder="you@example.com"
-              className="w-full px-4 py-3 rounded-lg border border-pink-200 bg-pink-50/40 focus:outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-full px-4 py-3 rounded-lg border border-rose-200 bg-rose-50/40 focus:outline-none focus:ring-2 focus:ring-rose-300"
             />
           </div>
 
@@ -47,7 +47,7 @@ export default function Signup() {
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Create a password"
-                className="w-full px-4 py-3 rounded-lg border border-pink-200 bg-pink-50/40 focus:outline-none focus:ring-2 focus:ring-pink-300"
+                className="w-full px-4 py-3 rounded-lg border border-rose-200 bg-rose-50/40 focus:outline-none focus:ring-2 focus:ring-rose-300"
               />
               <button
                 type="button"
@@ -61,15 +61,15 @@ export default function Signup() {
 
           <button
             type="submit"
-            className="w-full bg-pink-300 py-3 rounded-lg font-medium hover:bg-emerald-200 transition"
+            className="w-full bg-rose-300 py-3 rounded-lg font-medium hover:bg-rose-400 transition"
           >
             Sign Up
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-500 mt-6">
+        <p className="text-center text-sm text-stone-500 mt-6">
           Already have an account?{" "}
-          <Link to="/login" className="text-pink-500 font-medium">
+          <Link to="/login" className="text-rose-500 font-medium">
             Login
           </Link>
         </p>

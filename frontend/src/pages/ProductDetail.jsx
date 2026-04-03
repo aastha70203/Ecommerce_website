@@ -32,7 +32,7 @@ export default function ProductDetail() {
         {/* IMAGE SECTION */}
         <div>
           {/* MAIN IMAGE */}
-          <div className="rounded-2xl overflow-hidden border border-pink-100 bg-white mb-4">
+          <div className="rounded-2xl overflow-hidden border border-rose-100 bg-white mb-4">
             <img
               src={imageBasePath + activeImage}
               alt={product.name}
@@ -50,8 +50,8 @@ export default function ProductDetail() {
                 onClick={() => setActiveImage(img)}
                 className={`w-20 h-20 object-cover rounded-lg cursor-pointer border ${
                   activeImage === img
-                    ? "border-pink-300"
-                    : "border-pink-100"
+                    ? "border-rose-300"
+                    : "border-rose-100"
                 }`}
               />
             ))}
@@ -68,14 +68,14 @@ export default function ProductDetail() {
             ₹{product.price}
           </p>
 
-          <p className="text-gray-600 mb-8">
+          <p className="text-stone-600 mb-8">
             Handmade crochet product crafted with premium yarns.
             Perfect for gifting or personal use.
           </p>
 
           <button
             onClick={() => addToCart(product)}
-            className="bg-pink-200 px-8 py-4 rounded-lg hover:bg-emerald-200 transition"
+            className="bg-rose-200 px-8 py-4 rounded-lg hover:bg-rose-400 transition"
           >
             Add to Cart
           </button>

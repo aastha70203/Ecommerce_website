@@ -12,7 +12,7 @@ export default function Login() {
         <h1 className="text-2xl font-bold text-center mb-1">
           Welcome Back 🤍
         </h1>
-        <p className="text-center text-gray-500 mb-8">
+        <p className="text-center text-stone-500 mb-8">
           Login to continue shopping handmade
         </p>
 
@@ -25,7 +25,7 @@ export default function Login() {
             <input
               type="email"
               placeholder="you@example.com"
-              className="w-full px-4 py-3 rounded-lg border border-pink-200 bg-pink-50/40 focus:outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-full px-4 py-3 rounded-lg border border-rose-200 bg-rose-50/40 focus:outline-none focus:ring-2 focus:ring-rose-300"
             />
           </div>
 
@@ -38,7 +38,7 @@ export default function Login() {
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 rounded-lg border border-pink-200 bg-pink-50/40 focus:outline-none focus:ring-2 focus:ring-pink-300"
+                className="w-full px-4 py-3 rounded-lg border border-rose-200 bg-rose-50/40 focus:outline-none focus:ring-2 focus:ring-rose-300"
               />
               <button
                 type="button"
@@ -53,16 +53,16 @@ export default function Login() {
           {/* BUTTON */}
           <button
             type="submit"
-            className="w-full bg-pink-300 py-3 rounded-lg font-medium hover:bg-emerald-200 transition"
+            className="w-full bg-rose-300 py-3 rounded-lg font-medium hover:bg-rose-400 transition"
           >
             Login
           </button>
         </form>
 
         {/* FOOTER */}
-        <p className="text-center text-sm text-gray-500 mt-6">
+        <p className="text-center text-sm text-stone-500 mt-6">
           Don’t have an account?{" "}
-          <Link to="/signup" className="text-pink-500 font-medium">
+          <Link to="/signup" className="text-rose-500 font-medium">
             Sign up
           </Link>
         </p>

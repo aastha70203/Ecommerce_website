@@ -28,6 +28,12 @@ export function CartProvider({ children }) {
     );
   };
 
+  const removeFromCart = (id) => {
+    setCartItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const clearCart = () => setCartItems([]);
+
   const closeCart = () => setCartOpen(false);
 
   return (
@@ -36,6 +42,8 @@ export function CartProvider({ children }) {
         cartItems,
         addToCart,
         updateQty,
+        removeFromCart,
+        clearCart,
         cartOpen,
         setCartOpen,
         closeCart,
